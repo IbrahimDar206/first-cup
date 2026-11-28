@@ -2,6 +2,11 @@
 window.SITE_CONFIG = {
 
     cafeName: "First Cup",
+    
+    hero: {
+    title: "Welcome to Brew House!",
+    description: "Fresh coffee, warm moments, and a perfect start to your day. Discover your new favorite coffee at First Cup."
+    },
 
     whatsappNumber: "923205265677",
 

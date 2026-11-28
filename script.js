@@ -6,6 +6,19 @@ if (cafeNameElement) {
     cafeNameElement.textContent = window.SITE_CONFIG.cafeName + " ☕";
 }
 
+// Dynamic Hero Section
+
+const heroTitle = document.querySelector("#hero-title");
+const heroDescription = document.querySelector("#hero-description");
+
+if (heroTitle) {
+    heroTitle.textContent = window.SITE_CONFIG.hero.title;
+}
+
+if (heroDescription) {
+    heroDescription.textContent = window.SITE_CONFIG.hero.description;
+}
+
 // First Cup Button Interaction
 
 const orderButton = document.querySelector(".order-btn");
