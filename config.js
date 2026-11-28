@@ -8,6 +8,13 @@ window.SITE_CONFIG = {
     description: "Fresh coffee, warm moments, and a perfect start to your day. Discover your new favorite coffee at First Cup."
     },
 
+    about: {
+    tagline: "OUR STORY",
+    title: "More Than Just Coffee",
+    description1: "At First Cup, we believe every great day starts with a great cup of coffee. We bring together freshly brewed coffee, quality beans, and a cozy atmosphere to create moments worth remembering.",
+    description2: "Whether you are starting your morning, meeting a friend, or taking a break, we are here to make your day a little better."
+    },
+
     whatsappNumber: "923205265677",
 
     currency: "Rs.",

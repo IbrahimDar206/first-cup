@@ -19,6 +19,29 @@ if (heroDescription) {
     heroDescription.textContent = window.SITE_CONFIG.hero.description;
 }
 
+// Dynamic About Section
+
+const aboutTagline = document.querySelector("#about-tagline");
+const aboutTitle = document.querySelector("#about-title");
+const aboutDescription1 = document.querySelector("#about-description-1");
+const aboutDescription2 = document.querySelector("#about-description-2");
+
+if (aboutTagline) {
+    aboutTagline.textContent = window.SITE_CONFIG.about.tagline;
+}
+
+if (aboutTitle) {
+    aboutTitle.textContent = window.SITE_CONFIG.about.title;
+}
+
+if (aboutDescription1) {
+    aboutDescription1.textContent = window.SITE_CONFIG.about.description1;
+}
+
+if (aboutDescription2) {
+    aboutDescription2.textContent = window.SITE_CONFIG.about.description2;
+}
+
 // First Cup Button Interaction
 
 const orderButton = document.querySelector(".order-btn");
