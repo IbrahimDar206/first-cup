@@ -2,6 +2,14 @@
 window.SITE_CONFIG = {
 
     cafeName: "First Cup",
+
+    navbar: {
+    home: "Home",
+    about: "About",
+    menu: "Menu",
+    contact: "Contact",
+    order: "Order Now"
+    },
     
     hero: {
     title: "Every Cup Tells a Story.",

@@ -180,6 +180,34 @@ if (footerDescription) {
     footerDescription.textContent = window.SITE_CONFIG.footer.description;
 }
 
+// DYNAMIC NAVBAR SECTION
+
+const navHome = document.querySelector("#nav-home");
+const navAbout = document.querySelector("#nav-about");
+const navMenu = document.querySelector("#nav-menu");
+const navContact = document.querySelector("#nav-contact");
+const navOrder = document.querySelector("#nav-order");
+
+if (navHome) {
+    navHome.textContent = window.SITE_CONFIG.navbar.home;
+}
+
+if (navAbout) {
+    navAbout.textContent = window.SITE_CONFIG.navbar.about;
+}
+
+if (navMenu) {
+    navMenu.textContent = window.SITE_CONFIG.navbar.menu;
+}
+
+if (navContact) {
+    navContact.textContent = window.SITE_CONFIG.navbar.contact;
+}
+
+if (navOrder) {
+    navOrder.textContent = window.SITE_CONFIG.navbar.order;
+}
+
 // Footer Navigation Links
 
 const footerHome = document.querySelector("#footer-home");
