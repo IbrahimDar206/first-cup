@@ -58,6 +58,17 @@ p {
     color: var(--primary-color);
 }
 
+/* Cafe Logo Image */
+
+.logo img {
+    max-width: 150px;
+    max-height: 60px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
 /* Navigation links */
 
 .nav-links {

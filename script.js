@@ -6,6 +6,20 @@ if (cafeNameElement) {
     cafeNameElement.textContent = window.SITE_CONFIG.cafeName + " ☕";
 }
 
+// DYNAMIC CAFE LOGO
+
+const cafeLogoImage = document.querySelector("#cafe-logo-image");
+const cafeNameText = document.querySelector("#cafe-name");
+
+if (window.SITE_CONFIG.logoImage) {
+    cafeLogoImage.src = window.SITE_CONFIG.logoImage;
+    cafeLogoImage.style.display = "block";
+    cafeNameText.style.display = "none";
+} else {
+    cafeLogoImage.style.display = "none";
+    cafeNameText.style.display = "inline";
+}
+
 // Dynamic Hero Section
 
 const heroTitle = document.querySelector("#hero-title");

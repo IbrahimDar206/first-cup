@@ -2,6 +2,7 @@
 window.SITE_CONFIG = {
 
     cafeName: "First Cup",
+    logoImage: "",
 
     navbar: {
     home: "Home",
