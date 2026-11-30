@@ -110,6 +110,64 @@ window.SITE_CONFIG.reviews.items.forEach(function(review, index) {
 });
 
 
+// DYNAMIC CONTACT SECTION
+
+const contactTagline = document.querySelector("#contact-tagline");
+const contactTitle = document.querySelector("#contact-title");
+const contactSubtitle = document.querySelector("#contact-subtitle");
+
+if (contactTagline) {
+    contactTagline.textContent = window.SITE_CONFIG.contact.tagline;
+}
+
+if (contactTitle) {
+    contactTitle.textContent = window.SITE_CONFIG.contact.title;
+}
+
+if (contactSubtitle) {
+    contactSubtitle.textContent = window.SITE_CONFIG.contact.subtitle;
+}
+
+// Location
+
+document.querySelector("#contact-location-title").textContent =
+    window.SITE_CONFIG.contact.locationTitle;
+
+document.querySelector("#contact-location").textContent =
+    window.SITE_CONFIG.contact.location;
+
+// Phone Number
+
+const contactPhone = document.querySelector("#contact-phone");
+
+if (contactPhone) {
+    contactPhone.textContent = window.SITE_CONFIG.contact.phone;
+    contactPhone.href = "tel:" + window.SITE_CONFIG.contact.phoneLink;
+}
+
+// Email Address
+
+const contactEmail = document.querySelector("#contact-email");
+
+if (contactEmail) {
+    contactEmail.textContent = window.SITE_CONFIG.contact.email;
+    contactEmail.href = "mailto:" + window.SITE_CONFIG.contact.email;
+}
+
+// WhatsApp Orders
+
+const contactWhatsapp = document.querySelector("#contact-whatsapp");
+
+if (contactWhatsapp) {
+    contactWhatsapp.textContent = window.SITE_CONFIG.contact.whatsappText;
+
+    contactWhatsapp.href =
+        "https://wa.me/" + window.SITE_CONFIG.whatsappNumber +
+        "?text=" + encodeURIComponent(window.SITE_CONFIG.contact.whatsappMessage);
+}
+
+
+
 // Dynamic Feature Cards
 
 window.SITE_CONFIG.whyUs.features.forEach(function(feature, index) {

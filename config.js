@@ -65,6 +65,28 @@ window.SITE_CONFIG = {
     },
 
 
+    contact: {
+        tagline: "GET IN TOUCH",
+        title: "Visit Our Coffee Shop",
+        subtitle: "We would love to serve you a perfect cup of coffee!",
+
+        locationTitle: "Our Location",
+        location: "Sialkot, Pakistan",
+
+        phoneTitle: "Phone Number",
+        phone: "+92 300 1234567",
+        phoneLink: "+923001234567",
+
+        emailTitle: "Email Address",
+        email: "hello@firstcup.com",
+
+        whatsappTitle: "WhatsApp Orders",
+        whatsappText: "Order on WhatsApp",
+        whatsappMessage: "Hello First Cup! I would like to place an order"
+    },
+
+
+
 
     whatsappNumber: "923205265677",
 
