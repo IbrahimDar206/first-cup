@@ -208,6 +208,30 @@ if (navOrder) {
     navOrder.textContent = window.SITE_CONFIG.navbar.order;
 }
 
+// DYNAMIC THEME COLORS
+
+const root = document.documentElement;
+
+root.style.setProperty(
+    "--primary-color",
+    window.SITE_CONFIG.theme.primaryColor
+);
+
+root.style.setProperty(
+    "--secondary-color",
+    window.SITE_CONFIG.theme.secondaryColor
+);
+
+root.style.setProperty(
+    "--background-color",
+    window.SITE_CONFIG.theme.backgroundColor
+);
+
+root.style.setProperty(
+    "--surface-color",
+    window.SITE_CONFIG.theme.surfaceColor
+);
+
 // Footer Navigation Links
 
 const footerHome = document.querySelector("#footer-home");

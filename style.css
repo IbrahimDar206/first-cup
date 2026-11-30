@@ -1,3 +1,12 @@
+/* Website Theme Colors */
+
+:root {
+    --primary-color: #3e2723;
+    --secondary-color: #795548;
+    --background-color: #f5eee6;
+    --surface-color: #fffaf3;
+}
+
 /* Step 1: Remove default spacing */
 
 * {
@@ -10,8 +19,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5eee6;
-    color: #3e2723;
+    background-color: var(--background-color);
+    color: var(--primary-color);
     text-align: center;
     padding: 0 20px;
     margin: 0;
@@ -28,7 +37,7 @@ h1 {
 
 p {
     font-size: 20px;
-    color: #795548;
+    color: var(--secondary-color);
 }
 
 /* Navbar */
@@ -38,7 +47,7 @@ p {
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    background-color: #fffaf3;
+    background-color: var(--surface-color);
 }
 
 /* Logo */
@@ -46,7 +55,7 @@ p {
 .logo {
     font-size: 28px;
     font-weight: bold;
-    color: #3e2723;
+    color: var(--primary-color);
 }
 
 /* Navigation links */
@@ -61,7 +70,7 @@ p {
 
 .nav-links a {
     text-decoration: none;
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 16px;
 }
 
@@ -85,7 +94,7 @@ p {
 /* Button hover */
 
 .order-btn:hover {
-    background-color: #3e2723;
+    background-color: var(--primary-color);
 }
 
 /* Hero Section */
@@ -97,7 +106,7 @@ p {
     justify-content: space-between;
     gap: 40px;
     padding: 60px 8%;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
 }
 
 /* Hero Text */
@@ -120,7 +129,7 @@ p {
 .hero-content h1 {
     font-size: 58px;
     line-height: 1.15;
-    color: #3e2723;
+    color: var(--primary-color);
     margin-bottom: 20px;
 }
 
@@ -129,7 +138,7 @@ p {
 .hero-description {
     font-size: 17px;
     line-height: 1.8;
-    color: #795548;
+    color: var(--secondary-color);
     margin-bottom: 30px;
 }
 
@@ -147,7 +156,7 @@ p {
 }
 
 .hero-btn:hover {
-    background-color: #3e2723;
+    background-color: var(--primary-color);
 }
 
 /* Hero Image */
@@ -172,7 +181,7 @@ p {
     align-items: center;
     gap: 60px;
     padding: 100px 8%;
-    background-color: #fffaf3;
+    background-color: var(--surface-color);
 }
 
 /* About Image */
@@ -207,7 +216,7 @@ p {
 
 .about-content h2 {
     font-size: 42px;
-    color: #3e2723;
+    color: var(--primary-color);
     margin-bottom: 20px;
 }
 
@@ -216,7 +225,7 @@ p {
 .about-content p {
     font-size: 16px;
     line-height: 1.8;
-    color: #795548;
+    color: var(--secondary-color);
     margin-bottom: 20px;
 }
 
@@ -234,7 +243,7 @@ p {
 }
 
 .about-btn:hover {
-    background-color: #3e2723;
+    background-color: var(--primary-color);
 }
 
 
@@ -242,7 +251,7 @@ p {
 
 .menu {
     padding: 100px 8%;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
 }
 
 /* Menu Heading */
@@ -261,12 +270,12 @@ p {
 
 .menu-heading h2 {
     font-size: 42px;
-    color: #3e2723;
+    color: var(--primary-color);
     margin: 15px 0;
 }
 
 .menu-heading p:last-child {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 16px;
 }
 
@@ -282,7 +291,7 @@ p {
 
 .menu-card {
     flex: 1;
-    background-color: #fffaf3;
+    background-color: var(--surface-color);
     padding: 20px;
     border-radius: 15px;
     text-align: center;
@@ -302,7 +311,7 @@ p {
 /* Coffee Name */
 
 .menu-card h3 {
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 23px;
     margin: 20px 0 10px;
 }
@@ -310,7 +319,7 @@ p {
 /* Coffee Description */
 
 .menu-card p {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 15px;
     line-height: 1.6;
 }
@@ -334,7 +343,7 @@ p {
 
 .why-us {
     padding: 100px 8%;
-    background-color: #fffaf3;
+    background-color: var(--surface-color);
 }
 
 .why-heading {
@@ -350,13 +359,13 @@ p {
 }
 
 .why-heading h2 {
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 42px;
     margin: 15px 0;
 }
 
 .why-heading p:last-child {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 16px;
 }
 
@@ -369,7 +378,7 @@ p {
 .why-card {
     flex: 1;
     padding: 35px 25px;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
     text-align: center;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
@@ -382,13 +391,13 @@ p {
 }
 
 .why-card h3 {
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 22px;
     margin-bottom: 15px;
 }
 
 .why-card p {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 15px;
     line-height: 1.8;
 }
@@ -404,7 +413,7 @@ p {
 
 .reviews {
     padding: 100px 8%;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
 }
 
 .reviews-heading {
@@ -420,13 +429,13 @@ p {
 }
 
 .reviews-heading h2 {
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 42px;
     margin: 15px 0;
 }
 
 .reviews-heading p:last-child {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 16px;
 }
 
@@ -439,7 +448,7 @@ p {
 .review-card {
     flex: 1;
     padding: 30px 25px;
-    background-color: #fffaf3;
+    background-color: var(--surface-color);
     text-align: center;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
@@ -454,14 +463,14 @@ p {
 }
 
 .review-text {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 15px;
     line-height: 1.8;
     margin-bottom: 20px;
 }
 
 .review-card h3 {
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 20px;
     margin-bottom: 8px;
 }
@@ -483,7 +492,7 @@ p {
 
 .contact {
     padding: 100px 8%;
-    background-color: #fffaf3;
+    background-color: var(--surface-color);
 }
 
 .contact-heading {
@@ -499,13 +508,13 @@ p {
 }
 
 .contact-heading h2 {
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 42px;
     margin: 15px 0;
 }
 
 .contact-heading p:last-child {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 16px;
 }
 
@@ -518,7 +527,7 @@ p {
 .contact-card {
     flex: 1;
     padding: 35px 20px;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
     text-align: center;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
@@ -531,13 +540,13 @@ p {
 }
 
 .contact-card h3 {
-    color: #3e2723;
+    color: var(--primary-color);
     font-size: 21px;
     margin-bottom: 12px;
 }
 
 .contact-card p {
-    color: #795548;
+    color: var(--secondary-color);
     font-size: 15px;
 }
 
@@ -551,7 +560,7 @@ p {
 /* FOOTER SECTION */
 
 .footer {
-    background-color: #3e2723;
+    background-color: var(--primary-color);
     color: white;
     text-align: center;
     padding: 50px 8% 20px;
@@ -586,7 +595,7 @@ p {
 }
 
 .footer-bottom {
-    border-top: 1px solid #795548;
+    border-top: 1px solid var(--secondary-color);
     padding-top: 20px;
 }
 
@@ -600,7 +609,7 @@ p {
 /* CONTACT CLICKABLE LINKS */
 
 .contact-link {
-    color: #795548;
+    color: var(--secondary-color);
     text-decoration: none;
     font-size: 15px;
 }
@@ -757,7 +766,7 @@ html {
     align-items: center;
     gap: 20px;
     padding: 0;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
     z-index: 1000;
     max-height: 0;
     overflow: hidden;
@@ -898,7 +907,7 @@ html {
     gap: 15px;
     padding: 12px;
     margin-bottom: 10px;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
     border-radius: 6px;
     color: #5c3825;
 }
@@ -1018,7 +1027,7 @@ html {
 .customer-details {
     margin-top: 25px;
     padding: 20px;
-    background-color: #f5eee6;
+    background-color: var(--background-color);
     border-radius: 10px;
     text-align: left;
 }
@@ -1102,7 +1111,7 @@ html {
     max-width: 650px;
     margin: 50px auto;
     padding: 30px;
-    background-color: #fffaf3;
+    background-color: var(--surface-color);
     border: 1px solid #ead8c0;
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(80, 45, 20, 0.12);
@@ -1242,7 +1251,7 @@ html {
 .cart-icon {
     text-decoration: none;
     font-size: 20px;
-    color: #3e2723;
+    color: var(--primary-color);
 }
 
 /* Fix Mobile Hamburger Button */

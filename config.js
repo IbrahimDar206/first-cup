@@ -10,6 +10,13 @@ window.SITE_CONFIG = {
     contact: "Contact",
     order: "Order Now"
     },
+
+    theme: {
+    primaryColor: "#3e2723",
+    secondaryColor: "#795548",
+    backgroundColor: "#f5eee6",
+    surfaceColor: "#fffaf3"
+},
     
     hero: {
     title: "Every Cup Tells a Story.",
