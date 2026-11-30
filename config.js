@@ -37,6 +37,35 @@ window.SITE_CONFIG = {
     },
 
 
+    reviews: {
+        tagline: "TESTIMONIALS",
+        title: "What Our Customers Say",
+        subtitle: "Our customers make every cup more special.",
+
+        items: [
+            {
+                stars: "★★★★★",
+                text: "Amazing coffee and a wonderful atmosphere! I love spending my mornings here.",
+                name: "Ali Ahmed",
+                role: "Coffee Lover"
+            },
+            {
+                stars: "★★★★★",
+                text: "The perfect place to relax, enjoy coffee, and spend time with friends.",
+                name: "Sarah Khan",
+                role: "Regular Customer"
+            },
+            {
+                stars: "★★★★★",
+                text: "Friendly staff, delicious cappuccino, and excellent service. Highly recommended!",
+                name: "Usman Malik",
+                role: "Coffee Enthusiast"
+            }
+        ]
+    },
+
+
+
     whatsappNumber: "923205265677",
 
     currency: "Rs.",

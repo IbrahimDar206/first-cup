@@ -61,6 +61,55 @@ if (whySubtitle) {
     whySubtitle.textContent = window.SITE_CONFIG.whyUs.subtitle;
 }
 
+
+// DYNAMIC CUSTOMER REVIEWS SECTION
+
+const reviewsTagline = document.querySelector("#reviews-tagline");
+const reviewsTitle = document.querySelector("#reviews-title");
+const reviewsSubtitle = document.querySelector("#reviews-subtitle");
+
+if (reviewsTagline) {
+    reviewsTagline.textContent = window.SITE_CONFIG.reviews.tagline;
+}
+
+if (reviewsTitle) {
+    reviewsTitle.textContent = window.SITE_CONFIG.reviews.title;
+}
+
+if (reviewsSubtitle) {
+    reviewsSubtitle.textContent = window.SITE_CONFIG.reviews.subtitle;
+}
+
+// Dynamic Customer Review Cards
+
+window.SITE_CONFIG.reviews.items.forEach(function(review, index) {
+
+    const reviewNumber = index + 1;
+
+    const stars = document.querySelector("#review-stars-" + reviewNumber);
+    const text = document.querySelector("#review-text-" + reviewNumber);
+    const name = document.querySelector("#review-name-" + reviewNumber);
+    const role = document.querySelector("#review-role-" + reviewNumber);
+
+    if (stars) {
+        stars.textContent = review.stars;
+    }
+
+    if (text) {
+        text.textContent = '"' + review.text + '"';
+    }
+
+    if (name) {
+        name.textContent = review.name;
+    }
+
+    if (role) {
+        role.textContent = review.role;
+    }
+
+});
+
+
 // Dynamic Feature Cards
 
 window.SITE_CONFIG.whyUs.features.forEach(function(feature, index) {
