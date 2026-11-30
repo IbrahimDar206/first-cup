@@ -86,6 +86,22 @@ window.SITE_CONFIG = {
     },
 
 
+    footer: {
+        description: "Fresh Coffee, Happy Moments.",
+
+        links: {
+            home: "Home",
+            about: "About",
+            menu: "Menu",
+            contact: "Contact"
+        },
+
+        copyrightYear: "2026",
+        copyrightText: "All Rights Reserved."
+    },
+
+
+
 
 
     whatsappNumber: "923205265677",

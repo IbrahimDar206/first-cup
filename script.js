@@ -167,6 +167,54 @@ if (contactWhatsapp) {
 }
 
 
+// DYNAMIC FOOTER SECTION
+
+const footerCafeName = document.querySelector("#footer-cafe-name");
+const footerDescription = document.querySelector("#footer-description");
+
+if (footerCafeName) {
+    footerCafeName.textContent = window.SITE_CONFIG.cafeName + " ☕";
+}
+
+if (footerDescription) {
+    footerDescription.textContent = window.SITE_CONFIG.footer.description;
+}
+
+// Footer Navigation Links
+
+const footerHome = document.querySelector("#footer-home");
+const footerAbout = document.querySelector("#footer-about");
+const footerMenu = document.querySelector("#footer-menu");
+const footerContact = document.querySelector("#footer-contact");
+
+if (footerHome) {
+    footerHome.textContent = window.SITE_CONFIG.footer.links.home;
+}
+
+if (footerAbout) {
+    footerAbout.textContent = window.SITE_CONFIG.footer.links.about;
+}
+
+if (footerMenu) {
+    footerMenu.textContent = window.SITE_CONFIG.footer.links.menu;
+}
+
+if (footerContact) {
+    footerContact.textContent = window.SITE_CONFIG.footer.links.contact;
+}
+
+// Footer Copyright
+
+const footerCopyright = document.querySelector("#footer-copyright");
+
+if (footerCopyright) {
+    footerCopyright.textContent =
+        "© " + window.SITE_CONFIG.footer.copyrightYear + " " +
+        window.SITE_CONFIG.cafeName + ". " +
+        window.SITE_CONFIG.footer.copyrightText;
+}
+
+
 
 // Dynamic Feature Cards
 
