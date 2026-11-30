@@ -42,6 +42,45 @@ if (aboutDescription2) {
     aboutDescription2.textContent = window.SITE_CONFIG.about.description2;
 }
 
+
+// DYNAMIC WHY CHOOSE US SECTION
+
+const whyTagline = document.querySelector("#why-tagline");
+const whyTitle = document.querySelector("#why-title");
+const whySubtitle = document.querySelector("#why-subtitle");
+
+if (whyTagline) {
+    whyTagline.textContent = window.SITE_CONFIG.whyUs.tagline;
+}
+
+if (whyTitle) {
+    whyTitle.textContent = window.SITE_CONFIG.whyUs.title;
+}
+
+if (whySubtitle) {
+    whySubtitle.textContent = window.SITE_CONFIG.whyUs.subtitle;
+}
+
+// Dynamic Feature Cards
+
+window.SITE_CONFIG.whyUs.features.forEach(function(feature, index) {
+
+    const cardNumber = index + 1;
+
+    const cardTitle = document.querySelector("#why-card-" + cardNumber + "-title");
+    const cardDescription = document.querySelector("#why-card-" + cardNumber + "-description");
+
+    if (cardTitle) {
+        cardTitle.textContent = feature.title;
+    }
+
+    if (cardDescription) {
+        cardDescription.textContent = feature.description;
+    }
+
+});
+
+
 // First Cup Button Interaction
 
 const orderButton = document.querySelector(".order-btn");

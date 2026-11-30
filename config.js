@@ -15,6 +15,28 @@ window.SITE_CONFIG = {
     description2: "Whether you are starting your morning, meeting a friend, or taking a break, we are here to make your day a little better."
     },
 
+
+    whyUs: {
+        title: "Why First Cup?",
+        subtitle: "We make every coffee moment special.",
+
+        features: [
+            {
+                title: "Premium Coffee",
+                description: "Enjoy rich and delicious coffee made from carefully selected coffee beans."
+            },
+            {
+                title: "Fresh Ingredients",
+                description: "We use fresh ingredients to make every cup tasty and special."
+            },
+            {
+                title: "Cozy Atmosphere",
+                description: "Relax, enjoy your coffee, and spend quality time with your loved ones."
+            }
+        ]
+    },
+
+
     whatsappNumber: "923205265677",
 
     currency: "Rs.",
