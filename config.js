@@ -116,10 +116,11 @@ window.SITE_CONFIG = {
         copyrightText: "All Rights Reserved."
     },
 
-
-
-
-
+   socialMedia: {
+    instagram: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/",
+    tiktok: "https://www.tiktok.com/"
+    },
     whatsappNumber: "923205265677",
 
     currency: "Rs.",

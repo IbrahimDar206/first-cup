@@ -194,6 +194,36 @@ if (footerDescription) {
     footerDescription.textContent = window.SITE_CONFIG.footer.description;
 }
 
+// DYNAMIC SOCIAL MEDIA LINKS
+
+const instagramLink = document.querySelector("#social-instagram");
+const facebookLink = document.querySelector("#social-facebook");
+const tiktokLink = document.querySelector("#social-tiktok");
+
+if (instagramLink) {
+    if (window.SITE_CONFIG.socialMedia.instagram) {
+        instagramLink.href = window.SITE_CONFIG.socialMedia.instagram;
+    } else {
+        instagramLink.style.display = "none";
+    }
+}
+
+if (facebookLink) {
+    if (window.SITE_CONFIG.socialMedia.facebook) {
+        facebookLink.href = window.SITE_CONFIG.socialMedia.facebook;
+    } else {
+        facebookLink.style.display = "none";
+    }
+}
+
+if (tiktokLink) {
+    if (window.SITE_CONFIG.socialMedia.tiktok) {
+        tiktokLink.href = window.SITE_CONFIG.socialMedia.tiktok;
+    } else {
+        tiktokLink.style.display = "none";
+    }
+}
+
 // DYNAMIC NAVBAR SECTION
 
 const navHome = document.querySelector("#nav-home");
