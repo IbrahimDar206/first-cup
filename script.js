@@ -180,6 +180,19 @@ if (contactWhatsapp) {
         "?text=" + encodeURIComponent(window.SITE_CONFIG.contact.whatsappMessage);
 }
 
+// Opening Hours
+
+const contactHoursTitle = document.querySelector("#contact-hours-title");
+const contactHours = document.querySelector("#contact-hours");
+
+if (contactHoursTitle) {
+    contactHoursTitle.textContent = window.SITE_CONFIG.contact.hoursTitle;
+}
+
+if (contactHours) {
+    contactHours.textContent = window.SITE_CONFIG.contact.hours;
+}
+
 
 // DYNAMIC FOOTER SECTION
 

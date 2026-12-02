@@ -98,7 +98,10 @@ window.SITE_CONFIG = {
 
         whatsappTitle: "WhatsApp Orders",
         whatsappText: "Order on WhatsApp",
-        whatsappMessage: "Hello First Cup! I would like to place an order"
+        whatsappMessage: "Hello First Cup! I would like to place an order",
+
+        hoursTitle: "Opening Hours",
+        hours: "Monday - Sunday: 9:00 AM - 11:00 PM"
     },
 
 

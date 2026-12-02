@@ -533,6 +533,8 @@ p {
     display: flex;
     justify-content: center;
     gap: 30px;
+    row-gap: 40px;
+    padding: 15px 0;
 }
 
 .contact-card {
@@ -562,7 +564,7 @@ p {
 }
 
 .contact-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-4px);
 }
 
 /* CONTACT SECTION START ENDS */
