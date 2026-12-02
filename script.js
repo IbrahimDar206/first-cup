@@ -404,49 +404,103 @@ navItems.forEach(function(link) {
 
 // Dynamic Menu System
 
+
 const menuContainer = document.querySelector("#menu-container");
+const menuCategories = document.querySelector("#menu-categories");
 
-if (menuContainer && window.SITE_CONFIG.menuItems) {
+if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
 
-    menuContainer.innerHTML = "";
+    // Generate Menu Categories
 
-    window.SITE_CONFIG.menuItems.forEach(function(item) {
+    const categories = ["All", ...new Set(
+        window.SITE_CONFIG.menuItems.map(function(item) {
+            return item.category;
+        })
+    )];
 
-        const menuCard = document.createElement("div");
-        menuCard.className = "menu-card";
+    categories.forEach(function(category) {
 
-        const image = document.createElement("img");
-        image.src = item.image;
-        image.alt = item.name;
+        const categoryButton = document.createElement("button");
 
-        const heading = document.createElement("h3");
-        heading.textContent = item.name;
+        categoryButton.textContent = category;
 
-        const description = document.createElement("p");
-        description.textContent = item.description;
+        categoryButton.className =
+            category === "All"
+                ? "menu-category-btn active"
+                : "menu-category-btn";
 
-        const price = document.createElement("h4");
-        price.textContent =
-            window.SITE_CONFIG.currency + " " + item.price;
+        categoryButton.addEventListener("click", function() {
 
-        const button = document.createElement("button");
-        button.className = "add-to-cart";
-        button.dataset.name = item.name;
-        button.dataset.price = item.price;
-        button.textContent = "Add to Cart";
+            document.querySelectorAll(".menu-category-btn").forEach(function(button) {
+                button.classList.remove("active");
+            });
 
-        menuCard.appendChild(image);
-        menuCard.appendChild(heading);
-        menuCard.appendChild(description);
-        menuCard.appendChild(price);
-        menuCard.appendChild(button);
+            categoryButton.classList.add("active");
 
-        menuContainer.appendChild(menuCard);
+            displayMenuItems(category);
+
+        });
+
+        menuCategories.appendChild(categoryButton);
 
     });
 
-}
 
+    // Display Menu Items
+
+    function displayMenuItems(selectedCategory) {
+
+        menuContainer.innerHTML = "";
+
+        const filteredItems = selectedCategory === "All"
+            ? window.SITE_CONFIG.menuItems
+            : window.SITE_CONFIG.menuItems.filter(function(item) {
+                return item.category === selectedCategory;
+            });
+
+        filteredItems.forEach(function(item) {
+
+            const menuCard = document.createElement("div");
+            menuCard.className = "menu-card";
+
+            const image = document.createElement("img");
+            image.src = item.image;
+            image.alt = item.name;
+
+            const heading = document.createElement("h3");
+            heading.textContent = item.name;
+
+            const description = document.createElement("p");
+            description.textContent = item.description;
+
+            const price = document.createElement("h4");
+            price.textContent =
+                window.SITE_CONFIG.currency + " " + item.price;
+
+            const button = document.createElement("button");
+            button.className = "add-to-cart";
+            button.dataset.name = item.name;
+            button.dataset.price = item.price;
+            button.textContent = "Add to Cart";
+
+            menuCard.appendChild(image);
+            menuCard.appendChild(heading);
+            menuCard.appendChild(description);
+            menuCard.appendChild(price);
+            menuCard.appendChild(button);
+
+            menuContainer.appendChild(menuCard);
+
+        });
+
+    }
+
+
+    // Show All Products Initially
+
+    displayMenuItems("All");
+
+}
 
 
 // Shopping Cart Functionality
@@ -454,8 +508,6 @@ if (menuContainer && window.SITE_CONFIG.menuItems) {
 // Load Cart Data from Browser Storage
 
 let cart = JSON.parse(localStorage.getItem("firstCupCart")) || [];
-
-const addToCartButtons = document.querySelectorAll(".add-to-cart");
 
 const cartItems = document.querySelector("#cart-items");
 
@@ -466,9 +518,11 @@ const cartCount = document.querySelector("#cart-count");
 
 // Add Products to Cart
 
-addToCartButtons.forEach(function(button) {
+menuContainer.addEventListener("click", function(event) {
 
-    button.addEventListener("click", function() {
+    if (event.target.classList.contains("add-to-cart")) {
+
+        const button = event.target;
 
         const name = button.dataset.name;
 
@@ -506,10 +560,9 @@ addToCartButtons.forEach(function(button) {
 
         updateCart();
 
-    });
+    }
 
 });
-
 
 // Update Cart Display
 

@@ -1328,3 +1328,30 @@ html {
 
 /* Mobile Social Media Button Styling Ends */
 
+/* MENU CATEGORIES */
+
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.menu-category-btn {
+    padding: 10px 22px;
+    border: 2px solid var(--primary-color);
+    border-radius: 25px;
+    background: transparent;
+    color: var(--primary-color);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-category-btn:hover,
+.menu-category-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
