@@ -539,7 +539,7 @@ function updateCart() {
         cartItems.textContent =
             "Your cart is empty. Start adding some delicious coffee! ☕";
 
-        cartTotal.textContent = 0;
+        cartTotal.textContent = window.SITE_CONFIG.currency + " " + total;
 
         cartCount.textContent = 0;
 
@@ -618,7 +618,7 @@ function updateCart() {
 
     // Update Total Price
 
-    cartTotal.textContent = total;
+    cartTotal.textContent = window.SITE_CONFIG.currency + " " + total;
 
 
     // Update Navbar Cart Count
