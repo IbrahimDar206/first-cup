@@ -452,12 +452,30 @@ if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
 
         menuContainer.innerHTML = "";
 
-        const filteredItems = selectedCategory === "All"
-            ? window.SITE_CONFIG.menuItems
-            : window.SITE_CONFIG.menuItems.filter(function(item) {
-                return item.category === selectedCategory;
-            });
+        const filteredItems = window.SITE_CONFIG.menuItems.filter(function(item) {
 
+    const isAvailable = item.available !== false;
+
+    const matchesCategory =
+        selectedCategory === "All" ||
+        item.category === selectedCategory;
+
+    return isAvailable && matchesCategory;
+
+});
+
+if (filteredItems.length === 0) {
+
+    const message = document.createElement("p");
+
+    message.className = "no-products-message";
+
+    message.textContent =
+        "Currently, no products are available in this category.";
+
+    menuContainer.appendChild(message);
+
+}
         filteredItems.forEach(function(item) {
 
             const menuCard = document.createElement("div");
