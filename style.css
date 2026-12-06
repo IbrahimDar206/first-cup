@@ -1395,3 +1395,27 @@ html {
     font-weight: 700;
     font-size: 18px;
 }
+
+/* Menu Search Styling */
+
+.menu-search {
+    max-width: 450px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.menu-search input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d7c5b5;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    background: #fffaf3;
+}
+
+.menu-search input:focus {
+    border-color: #795548;
+    box-shadow: 0 0 6px rgba(121, 85, 72, 0.25);
+}

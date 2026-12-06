@@ -407,6 +407,7 @@ navItems.forEach(function(link) {
 
 const menuContainer = document.querySelector("#menu-container");
 const menuCategories = document.querySelector("#menu-categories");
+const menuSearch = document.querySelector("#menu-search");
 
 if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
 
@@ -452,7 +453,11 @@ if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
 
         menuContainer.innerHTML = "";
 
-        const filteredItems = window.SITE_CONFIG.menuItems.filter(function(item) {
+        const searchText = menuSearch
+    ? menuSearch.value.trim().toLowerCase()
+    : "";
+
+const filteredItems = window.SITE_CONFIG.menuItems.filter(function(item) {
 
     const isAvailable = item.available !== false;
 
@@ -460,7 +465,10 @@ if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
         selectedCategory === "All" ||
         item.category === selectedCategory;
 
-    return isAvailable && matchesCategory;
+    const matchesSearch =
+        item.name.toLowerCase().includes(searchText);
+
+    return isAvailable && matchesCategory && matchesSearch;
 
 });
 
@@ -560,6 +568,25 @@ if (
     // Show All Products Initially
 
     displayMenuItems("All");
+
+    // Product Search Event
+
+if (menuSearch) {
+
+    menuSearch.addEventListener("input", function() {
+
+        const activeCategory =
+            document.querySelector(".menu-category-btn.active");
+
+        const selectedCategory = activeCategory
+            ? activeCategory.textContent
+            : "All";
+
+        displayMenuItems(selectedCategory);
+
+    });
+
+}
 
 }
 
