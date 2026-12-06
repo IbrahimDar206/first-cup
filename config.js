@@ -135,6 +135,7 @@ window.SITE_CONFIG = {
     category: "Hot Coffee",
     description: "Strong and rich coffee for your perfect morning.",
     price: 350,
+    discountPrice: 300,
     available: true,
     featured: false,
     image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=600&q=80"

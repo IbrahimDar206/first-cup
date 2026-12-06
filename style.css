@@ -1380,3 +1380,18 @@ html {
     font-weight: 600;
     margin-bottom: 10px;
 }
+
+/* Product Discount Styling */
+
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.discounted-price {
+    color: #c62828;
+    font-weight: 700;
+    font-size: 18px;
+}

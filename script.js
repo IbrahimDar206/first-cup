@@ -505,14 +505,43 @@ if (item.featured === true) {
             const description = document.createElement("p");
             description.textContent = item.description;
 
-            const price = document.createElement("h4");
-            price.textContent =
-                window.SITE_CONFIG.currency + " " + item.price;
+           const price = document.createElement("h4");
+
+if (
+    Number.isFinite(item.discountPrice) &&
+    item.discountPrice > 0 &&
+    item.discountPrice < item.price
+) {
+
+    const originalPrice = document.createElement("span");
+    originalPrice.className = "original-price";
+    originalPrice.textContent =
+        window.SITE_CONFIG.currency + " " + item.price;
+
+    const discountedPrice = document.createElement("span");
+    discountedPrice.className = "discounted-price";
+    discountedPrice.textContent =
+        window.SITE_CONFIG.currency + " " + item.discountPrice;
+
+    price.appendChild(originalPrice);
+    price.appendChild(discountedPrice);
+
+} else {
+
+    price.textContent =
+        window.SITE_CONFIG.currency + " " + item.price;
+
+}
 
             const button = document.createElement("button");
             button.className = "add-to-cart";
             button.dataset.name = item.name;
-            button.dataset.price = item.price;
+            button.dataset.price =
+            Number.isFinite(item.discountPrice) &&
+            item.discountPrice > 0 &&
+            item.discountPrice < item.price
+                ? item.discountPrice
+            : item.price;
             button.textContent = "Add to Cart";
 
             menuCard.appendChild(image);
