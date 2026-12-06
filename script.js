@@ -408,6 +408,9 @@ navItems.forEach(function(link) {
 const menuContainer = document.querySelector("#menu-container");
 const menuCategories = document.querySelector("#menu-categories");
 const menuSearch = document.querySelector("#menu-search");
+const sortToggle = document.querySelector("#sort-toggle");
+const sortOptions = document.querySelector("#sort-options");
+let currentSort = "default";
 
 if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
 
@@ -469,6 +472,42 @@ const filteredItems = window.SITE_CONFIG.menuItems.filter(function(item) {
         item.name.toLowerCase().includes(searchText);
 
     return isAvailable && matchesCategory && matchesSearch;
+
+});
+
+// Product Sorting Logic
+
+const sortValue = currentSort;
+
+filteredItems.sort(function(a, b) {
+
+    const priceA =
+        a.discountPrice > 0 && a.discountPrice < a.price
+            ? a.discountPrice
+            : a.price;
+
+    const priceB =
+        b.discountPrice > 0 && b.discountPrice < b.price
+            ? b.discountPrice
+            : b.price;
+
+    if (sortValue === "price-low") {
+        return priceA - priceB;
+    }
+
+    if (sortValue === "price-high") {
+        return priceB - priceA;
+    }
+
+    if (sortValue === "name-az") {
+        return a.name.localeCompare(b.name);
+    }
+
+    if (sortValue === "name-za") {
+        return b.name.localeCompare(a.name);
+    }
+
+    return 0;
 
 });
 
@@ -583,6 +622,42 @@ if (menuSearch) {
             : "All";
 
         displayMenuItems(selectedCategory);
+
+    });
+
+}
+
+// Custom Product Sorting Event
+
+if (sortToggle && sortOptions) {
+
+    sortToggle.addEventListener("click", function() {
+
+        sortOptions.classList.toggle("show");
+
+    });
+
+    sortOptions.addEventListener("click", function(event) {
+
+        if (event.target.dataset.sort) {
+
+            currentSort = event.target.dataset.sort;
+
+            sortToggle.textContent =
+                event.target.textContent + " ▼";
+
+            sortOptions.classList.remove("show");
+
+            const activeCategory =
+                document.querySelector(".menu-category-btn.active");
+
+            const selectedCategory = activeCategory
+                ? activeCategory.textContent
+                : "All";
+
+            displayMenuItems(selectedCategory);
+
+        }
 
     });
 

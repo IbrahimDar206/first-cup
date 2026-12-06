@@ -1419,3 +1419,83 @@ html {
     border-color: #795548;
     box-shadow: 0 0 6px rgba(121, 85, 72, 0.25);
 }
+
+/* Product Sorting Styling */
+
+.menu-sorting {
+    max-width: 450px;
+    margin: 15px auto 25px;
+    padding: 0 15px;
+}
+
+.menu-sorting select {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid #d7c5b5;
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    background: #fffaf3;
+    color: #3e2723;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+.menu-sorting select:focus {
+    border-color: #795548;
+    box-shadow: 0 0 6px rgba(121, 85, 72, 0.25);
+}
+
+/* Custom Expandable Sorting Dropdown */
+
+.menu-sorting {
+    max-width: 450px;
+    margin: 15px auto 25px;
+    padding: 0 15px;
+}
+
+#sort-toggle {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d7c5b5;
+    border-radius: 25px;
+    background: #fffaf3;
+    color: #3e2723;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sort-options {
+    display: none;
+    flex-direction: column;
+    margin-top: 8px;
+    background: #fffaf3;
+    border: 1px solid #d7c5b5;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.sort-options.show {
+    display: flex;
+}
+
+.sort-options button {
+    padding: 13px 18px;
+    border: none;
+    border-bottom: 1px solid #eadfd5;
+    background: transparent;
+    color: #3e2723;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.sort-options button:last-child {
+    border-bottom: none;
+}
+
+.sort-options button:hover {
+    background: #f0e4d8;
+}
