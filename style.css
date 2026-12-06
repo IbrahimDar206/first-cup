@@ -1366,3 +1366,17 @@ html {
     padding: 30px 15px;
     font-weight: 600;
 }
+
+/* FEATURED PRODUCT BADGE */
+
+.featured-badge {
+    display: inline-block;
+    width: fit-content;
+    background: #fff3cd;
+    color: #856404;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}

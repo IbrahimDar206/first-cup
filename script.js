@@ -481,6 +481,20 @@ if (filteredItems.length === 0) {
             const menuCard = document.createElement("div");
             menuCard.className = "menu-card";
 
+            // Featured Product Badge
+
+if (item.featured === true) {
+
+    const featuredBadge = document.createElement("span");
+
+    featuredBadge.className = "featured-badge";
+
+    featuredBadge.textContent = "⭐ Featured";
+
+    menuCard.appendChild(featuredBadge);
+
+}
+
             const image = document.createElement("img");
             image.src = item.image;
             image.alt = item.name;

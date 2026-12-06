@@ -136,6 +136,7 @@ window.SITE_CONFIG = {
     description: "Strong and rich coffee for your perfect morning.",
     price: 350,
     available: true,
+    featured: false,
     image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=600&q=80"
 },
 
@@ -145,6 +146,7 @@ window.SITE_CONFIG = {
     description: "Rich espresso with creamy steamed milk.",
     price: 450,
     available: true,
+    featured: true,
     image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
 },
 
@@ -154,6 +156,7 @@ window.SITE_CONFIG = {
     description: "Smooth coffee with delicious milk foam.",
     price: 500,
     available: true,
+    featured: false,
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
 }
     ]
