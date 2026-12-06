@@ -293,15 +293,18 @@ p {
 /* Menu Container */
 
 .menu-container {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* Individual Coffee Card */
-
 .menu-card {
-    flex: 1;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
     background-color: var(--surface-color);
     padding: 20px;
     border-radius: 15px;
@@ -1498,4 +1501,141 @@ html {
 
 .sort-options button:hover {
     background: #f0e4d8;
+}
+
+/* Responsive Menu Products Grid */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .menu-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+    .menu {
+        padding: 60px 5%;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .menu-card {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .menu-card img {
+        height: 200px;
+    }
+}
+
+/* Product Details Popup */
+
+.product-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.product-modal.active {
+    display: flex;
+}
+
+.product-modal-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 25px;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface-color);
+    padding: 25px;
+    border-radius: 18px;
+}
+
+#modal-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.modal-details {
+    align-self: center;
+    min-width: 0;
+}
+
+#modal-name {
+    color: var(--primary-color);
+    margin: 0 0 15px;
+}
+
+#modal-description {
+    color: var(--secondary-color);
+    line-height: 1.7;
+}
+
+.modal-price {
+    margin: 20px 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+#modal-add-to-cart {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 25px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Mobile Responsive Popup */
+
+@media (max-width: 600px) {
+
+    .product-modal {
+        padding: 12px;
+    }
+
+    .product-modal-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 45px 18px 20px;
+        max-height: 90vh;
+    }
+
+    #modal-image {
+        height: 220px;
+    }
+
 }

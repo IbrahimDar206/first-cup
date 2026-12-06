@@ -411,6 +411,17 @@ const menuSearch = document.querySelector("#menu-search");
 const sortToggle = document.querySelector("#sort-toggle");
 const sortOptions = document.querySelector("#sort-options");
 let currentSort = "default";
+// Product Details Popup Elements
+
+const productModal = document.querySelector("#product-modal");
+const modalClose = document.querySelector("#modal-close");
+const modalImage = document.querySelector("#modal-image");
+const modalName = document.querySelector("#modal-name");
+const modalDescription = document.querySelector("#modal-description");
+const modalPrice = document.querySelector("#modal-price");
+const modalAddToCart = document.querySelector("#modal-add-to-cart");
+
+let selectedProduct = null;
 
 if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
 
@@ -598,6 +609,53 @@ if (
             menuCard.appendChild(button);
 
             menuContainer.appendChild(menuCard);
+            // Open Product Details Popup
+
+menuCard.addEventListener("click", function(event) {
+
+    if (event.target.closest(".add-to-cart")) {
+        return;
+    }
+
+    selectedProduct = item;
+
+    modalImage.src = item.image;
+    modalImage.alt = item.name;
+
+    modalName.textContent = item.name;
+    modalDescription.textContent = item.description;
+
+    modalPrice.innerHTML = "";
+
+    if (
+        Number.isFinite(item.discountPrice) &&
+        item.discountPrice > 0 &&
+        item.discountPrice < item.price
+    ) {
+
+        const originalPrice = document.createElement("span");
+        originalPrice.className = "original-price";
+        originalPrice.textContent =
+            window.SITE_CONFIG.currency + " " + item.price;
+
+        const discountedPrice = document.createElement("span");
+        discountedPrice.className = "discounted-price";
+        discountedPrice.textContent =
+            window.SITE_CONFIG.currency + " " + item.discountPrice;
+
+        modalPrice.appendChild(originalPrice);
+        modalPrice.appendChild(discountedPrice);
+
+    } else {
+
+        modalPrice.textContent =
+            window.SITE_CONFIG.currency + " " + item.price;
+
+    }
+
+    productModal.classList.add("active");
+
+});
 
         });
 
@@ -722,6 +780,79 @@ menuContainer.addEventListener("click", function(event) {
         }
 
         updateCart();
+
+    }
+
+});
+
+// Product Details Popup Controls
+
+if (modalClose && productModal) {
+
+    // Close Popup Button
+
+    modalClose.addEventListener("click", function() {
+
+        productModal.classList.remove("active");
+
+    });
+
+
+    // Close Popup When Clicking Outside
+
+    productModal.addEventListener("click", function(event) {
+
+        if (event.target === productModal) {
+
+            productModal.classList.remove("active");
+
+        }
+
+    });
+
+}
+
+
+// Add Product to Cart from Popup
+
+if (modalAddToCart && productModal) {
+
+    modalAddToCart.addEventListener("click", function() {
+
+        if (!selectedProduct) {
+
+            return;
+
+        }
+
+        const matchingButton = Array.from(
+            menuContainer.querySelectorAll(".add-to-cart")
+        ).find(function(button) {
+
+            return button.dataset.name === selectedProduct.name;
+
+        });
+
+        if (matchingButton) {
+
+            matchingButton.click();
+
+        }
+
+        productModal.classList.remove("active");
+
+    });
+
+}
+
+
+// Close Popup with Escape Key
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape" && productModal) {
+
+        productModal.classList.remove("active");
 
     }
 

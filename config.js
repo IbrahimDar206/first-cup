@@ -159,6 +159,95 @@ window.SITE_CONFIG = {
     available: true,
     featured: false,
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+},
+        {
+    name: "Caramel Macchiato",
+    category: "Hot Coffee",
+    description: "Rich espresso blended with steamed milk and sweet caramel.",
+    price: 550,
+    available: true,
+    featured: true,
+    image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Mocha",
+    category: "Hot Coffee",
+    description: "A delicious combination of espresso, chocolate, and steamed milk.",
+    price: 500,
+    available: true,
+    featured: false,
+    image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Flat White",
+    category: "Hot Coffee",
+    description: "Smooth espresso topped with velvety microfoam milk.",
+    price: 480,
+    available: true,
+    featured: false,
+    image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Iced Americano",
+    category: "Cold Coffee",
+    description: "Refreshing chilled espresso with smooth and bold coffee flavor.",
+    price: 400,
+    available: true,
+    featured: false,
+    image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Iced Spanish Latte",
+    category: "Cold Coffee",
+    description: "A creamy iced coffee with rich espresso and sweet milk.",
+    price: 600,
+    available: true,
+    featured: true,
+    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Iced Mocha",
+    category: "Cold Coffee",
+    description: "Cold coffee blended with espresso, chocolate, and milk.",
+    price: 550,
+    available: true,
+    featured: false,
+    image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Chocolate Frappe",
+    category: "Shakes & Frappes",
+    description: "A chilled chocolate frappe topped with creamy goodness.",
+    price: 650,
+    available: true,
+    featured: true,
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Strawberry Shake",
+    category: "Shakes & Frappes",
+    description: "A refreshing strawberry milkshake made with creamy milk.",
+    price: 450,
+    available: true,
+    featured: false,
+    image: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80"
+},
+
+        {
+    name: "Vanilla Frappe",
+    category: "Shakes & Frappes",
+    description: "A smooth and creamy vanilla frappe for a refreshing treat.",
+    price: 600,
+    available: true,
+    featured: false,
+    image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80"
 }
     ]
 
