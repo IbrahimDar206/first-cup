@@ -1190,6 +1190,11 @@ if ("serviceWorker" in navigator) {
 
 const reviewForm = document.querySelector("#review-form");
 const customerReviewsList = document.querySelector("#customer-reviews-list");
+const loadMoreReviews = document.querySelector("#load-more-reviews");
+const showLessReviews = document.querySelector("#show-less-reviews");
+
+const reviewsPerPage = 3;
+let visibleReviews = 3;
 
 let customerReviews = JSON.parse(
     localStorage.getItem("firstCupReviews")
@@ -1201,7 +1206,9 @@ function displayCustomerReviews() {
 
     customerReviewsList.innerHTML = "";
 
-    customerReviews.forEach(function(review) {
+    const reviewsToShow = customerReviews.slice(0, visibleReviews);
+
+    reviewsToShow.forEach(function(review) {
 
         const reviewCard = document.createElement("div");
         reviewCard.className = "customer-review-card";
@@ -1226,6 +1233,48 @@ function displayCustomerReviews() {
         reviewCard.appendChild(role);
 
         customerReviewsList.appendChild(reviewCard);
+
+    });
+        if (loadMoreReviews) {
+
+        loadMoreReviews.style.display =
+            visibleReviews < customerReviews.length ? "block" : "none";
+if (loadMoreReviews) {
+
+    loadMoreReviews.style.display =
+        visibleReviews < customerReviews.length ? "block" : "none";
+
+}
+
+if (showLessReviews) {
+
+    showLessReviews.style.display =
+        visibleReviews > reviewsPerPage ? "block" : "none";
+
+}
+    }
+
+}
+
+if (loadMoreReviews) {
+
+    loadMoreReviews.addEventListener("click", function() {
+
+        visibleReviews += reviewsPerPage;
+
+        displayCustomerReviews();
+
+    });
+
+}
+
+if (showLessReviews) {
+
+    showLessReviews.addEventListener("click", function() {
+
+        visibleReviews = reviewsPerPage;
+
+        displayCustomerReviews();
 
     });
 

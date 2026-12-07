@@ -1774,3 +1774,26 @@ html {
     transform: translateY(-10px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
+
+/* Load More Reviews Button */
+
+#load-more-reviews,
+#show-less-reviews {
+    display: none;
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 12px 28px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#load-more-reviews:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
