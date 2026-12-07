@@ -1639,3 +1639,138 @@ html {
     }
 
 }
+
+/* Customer Reviews Form */
+
+.customer-reviews {
+    max-width: 800px;
+    margin: 50px auto 0;
+    padding: 30px;
+    background: var(--surface-color);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.customer-reviews h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+#review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#review-form input,
+#review-form select,
+#review-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#review-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.rating-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rating-input label {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+#review-form button {
+    padding: 14px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#review-form button:hover {
+    opacity: 0.85;
+}
+
+#customer-reviews-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.customer-review-card {
+    padding: 30px 25px;
+    background-color: var(--surface-color);
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+    overflow-wrap: anywhere;
+}
+
+.customer-review-card h3 {
+    color: var(--primary-color);
+    margin-top: 12px;
+}
+
+.customer-review-card .review-stars {
+    color: #e6a817;
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .customer-reviews {
+        padding: 20px 15px;
+        margin: 35px 5% 0;
+    }
+
+    #customer-reviews-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Combined Static and Customer Reviews Layout */
+
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+#customer-reviews-list {
+    display: contents;
+}
+
+@media (max-width: 768px) {
+    .reviews-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .reviews-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Customer Review Hover Effect */
+
+.customer-review-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}

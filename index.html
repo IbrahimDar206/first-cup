@@ -443,11 +443,56 @@
             <p class="review-customer" id="review-role-3">Coffee Enthusiast</p>
         </div>
 
+        <div id="customer-reviews-list"></div>
+
     </div>
 
 </section>
 
+
+<!-- CUSTOMER SUBMITTED REVIEWS -->
+
+<div class="customer-reviews">
+
+    <h2>Write a Review</h2>
+
+    <form id="review-form">
+
+        <input
+            type="text"
+            id="reviewer-name"
+            placeholder="Your Name"
+            required
+        >
+
+        <div class="rating-input">
+
+            <label for="review-rating">Your Rating:</label>
+
+            <select id="review-rating" required>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Very Good</option>
+                <option value="3">★★★ - Good</option>
+                <option value="2">★★ - Fair</option>
+                <option value="1">★ - Poor</option>
+            </select>
+
+        </div>
+
+        <textarea
+            id="review-message"
+            placeholder="Write your review..."
+            required
+        ></textarea>
+
+        <button type="submit">Submit Review</button>
+
+    </form>
+
+</div>
+
 <!-- CUSTOMER REVIEWS SECTION ENDS -->
+
 
 
 

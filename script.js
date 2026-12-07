@@ -1185,3 +1185,85 @@ if ("serviceWorker" in navigator) {
     });
 
 }
+
+// Customer Reviews System
+
+const reviewForm = document.querySelector("#review-form");
+const customerReviewsList = document.querySelector("#customer-reviews-list");
+
+let customerReviews = JSON.parse(
+    localStorage.getItem("firstCupReviews")
+) || [];
+
+function displayCustomerReviews() {
+
+    if (!customerReviewsList) return;
+
+    customerReviewsList.innerHTML = "";
+
+    customerReviews.forEach(function(review) {
+
+        const reviewCard = document.createElement("div");
+        reviewCard.className = "customer-review-card";
+
+        const stars = document.createElement("div");
+        stars.className = "review-stars";
+        stars.textContent = "★".repeat(review.rating);
+
+        const message = document.createElement("p");
+        message.textContent = review.message;
+
+        const name = document.createElement("h3");
+        name.textContent = review.name;
+
+        const role = document.createElement("p");
+        role.className = "review-customer";
+        role.textContent = "Coffee Lover";
+
+        reviewCard.appendChild(stars);
+        reviewCard.appendChild(message);
+        reviewCard.appendChild(name);
+        reviewCard.appendChild(role);
+
+        customerReviewsList.appendChild(reviewCard);
+
+    });
+
+}
+
+if (reviewForm) {
+
+    reviewForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.querySelector("#reviewer-name").value.trim();
+        const rating = Number(document.querySelector("#review-rating").value);
+        const message = document.querySelector("#review-message").value.trim();
+
+        if (!name || !message || rating < 1 || rating > 5) {
+            return;
+        }
+
+        const newReview = {
+            name: name,
+            rating: rating,
+            message: message
+        };
+
+        customerReviews.unshift(newReview);
+
+        localStorage.setItem(
+            "firstCupReviews",
+            JSON.stringify(customerReviews)
+        );
+
+        displayCustomerReviews();
+
+        reviewForm.reset();
+
+    });
+
+}
+
+displayCustomerReviews();
