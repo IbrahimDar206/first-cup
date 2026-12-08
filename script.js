@@ -406,11 +406,156 @@ navItems.forEach(function(link) {
 
 
 const menuContainer = document.querySelector("#menu-container");
+const wishlistContainer = document.querySelector("#wishlist-container");
 const menuCategories = document.querySelector("#menu-categories");
 const menuSearch = document.querySelector("#menu-search");
 const sortToggle = document.querySelector("#sort-toggle");
 const sortOptions = document.querySelector("#sort-options");
 let currentSort = "default";
+
+// Wishlist System
+
+let wishlist = JSON.parse(
+    localStorage.getItem("firstCupWishlist")
+) || [];
+
+// Display Wishlist Products
+
+function displayWishlist() {
+
+    if (!wishlistContainer) return;
+
+    wishlistContainer.innerHTML = "";
+
+    const wishlistProducts = window.SITE_CONFIG.menuItems.filter(
+        function(item) {
+            return wishlist.includes(item.name);
+        }
+    );
+
+    if (wishlistProducts.length === 0) {
+
+        wishlistContainer.innerHTML = `
+            <div class="wishlist-empty">
+                <span>♡</span>
+                <h3>Your Wishlist is Empty</h3>
+                <p>Save your favorite coffees here and enjoy them later!</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    wishlistProducts.forEach(function(item) {
+
+        const wishlistItem = document.createElement("div");
+        wishlistItem.className = "wishlist-item";
+
+        const image = document.createElement("img");
+        image.className = "wishlist-item-image";
+        image.src = item.image;
+        image.alt = item.name;
+
+        const details = document.createElement("div");
+        details.className = "wishlist-item-details";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.name;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        const price = document.createElement("span");
+        price.className = "wishlist-item-price";
+        price.textContent = "Rs. " + (item.discountPrice || item.price);
+
+        const availability = document.createElement("span");
+        availability.className = "wishlist-availability";
+        availability.textContent = item.available === false
+            ? "Currently Unavailable"
+            : "Available";
+
+        details.appendChild(heading);
+        details.appendChild(description);
+        details.appendChild(price);
+        details.appendChild(availability);
+
+        const actions = document.createElement("div");
+        actions.className = "wishlist-item-actions";
+
+        const addButton = document.createElement("button");
+        addButton.className = "add-to-cart";
+        addButton.textContent = "Add to Cart";
+        addButton.dataset.name = item.name;
+        addButton.dataset.price = item.discountPrice || item.price;
+        addButton.disabled = item.available === false;
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "remove-wishlist";
+        removeButton.innerHTML = "♥ Remove";
+
+        removeButton.addEventListener("click", function() {
+
+            wishlist = wishlist.filter(function(name) {
+                return name !== item.name;
+            });
+
+            localStorage.setItem(
+                "firstCupWishlist",
+                JSON.stringify(wishlist)
+            );
+            // Update Menu Wishlist Hearts
+
+document.querySelectorAll(".wishlist-btn").forEach(function(button) {
+
+    if (button.dataset.name === item.name) {
+
+        button.textContent = "♡";
+
+        button.classList.remove("active");
+
+    }
+
+});
+
+            displayWishlist();
+
+        });
+
+        actions.appendChild(addButton);
+        actions.appendChild(removeButton);
+
+        wishlistItem.appendChild(image);
+        wishlistItem.appendChild(details);
+        wishlistItem.appendChild(actions);
+
+        wishlistContainer.appendChild(wishlistItem);
+
+    });
+
+}
+
+// Load Saved Wishlist Products
+displayWishlist();
+
+// Wishlist Add to Cart
+
+wishlistContainer.addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("add-to-cart")) {
+
+        const button = event.target;
+
+        const name = button.dataset.name;
+
+        const price = Number(button.dataset.price);
+
+        addProductToCart(name, price);
+
+    }
+
+});
 // Product Details Popup Elements
 
 const productModal = document.querySelector("#product-modal");
@@ -557,6 +702,54 @@ if (item.featured === true) {
             image.src = item.image;
             image.alt = item.name;
 
+            // Wishlist Button
+
+const wishlistButton = document.createElement("button");
+
+wishlistButton.className = "wishlist-btn";
+wishlistButton.type = "button";
+wishlistButton.dataset.name = item.name;
+
+wishlistButton.textContent =
+    wishlist.includes(item.name) ? "♥" : "♡";
+
+if (wishlist.includes(item.name)) {
+    wishlistButton.classList.add("active");
+}
+
+wishlistButton.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    if (wishlist.includes(item.name)) {
+
+        wishlist = wishlist.filter(function(name) {
+            return name !== item.name;
+        });
+
+    } else {
+
+        wishlist.push(item.name);
+
+    }
+
+    localStorage.setItem(
+        "firstCupWishlist",
+        JSON.stringify(wishlist)
+    );
+
+    wishlistButton.textContent =
+        wishlist.includes(item.name) ? "♥" : "♡";
+
+    wishlistButton.classList.toggle(
+        "active",
+        wishlist.includes(item.name)
+    );
+
+    displayWishlist();
+
+});
+
             const heading = document.createElement("h3");
             heading.textContent = item.name;
 
@@ -603,6 +796,7 @@ if (
             button.textContent = "Add to Cart";
 
             menuCard.appendChild(image);
+            menuCard.appendChild(wishlistButton);
             menuCard.appendChild(heading);
             menuCard.appendChild(description);
             menuCard.appendChild(price);
@@ -736,6 +930,32 @@ const cartTotal = document.querySelector("#cart-total");
 
 const cartCount = document.querySelector("#cart-count");
 
+// Reusable Add to Cart Function
+
+function addProductToCart(name, price) {
+
+    const existingProduct = cart.find(function(item) {
+        return item.name === name;
+    });
+
+    if (existingProduct) {
+
+        existingProduct.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+
+    }
+
+    updateCart();
+
+}
+
 
 // Add Products to Cart
 
@@ -749,37 +969,7 @@ menuContainer.addEventListener("click", function(event) {
 
         const price = Number(button.dataset.price);
 
-
-        // Check if Product Already Exists
-
-        const existingProduct = cart.find(function(item) {
-
-            return item.name === name;
-
-        });
-
-
-        if (existingProduct) {
-
-            existingProduct.quantity++;
-
-        } else {
-
-            const product = {
-
-                name: name,
-
-                price: price,
-
-                quantity: 1
-
-            };
-
-            cart.push(product);
-
-        }
-
-        updateCart();
+        addProductToCart(name, price);
 
     }
 
