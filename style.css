@@ -949,6 +949,44 @@ html {
     background-color: #8b5e3c;
 }
 
+/* Product Quantity Selector */
+
+.menu-quantity-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 15px 0;
+}
+
+.quantity-decrease,
+.quantity-increase {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.quantity-decrease:hover,
+.quantity-increase:hover {
+    background-color: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+.menu-quantity-value {
+    min-width: 25px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
 
 /* Cart Item Styling */
 

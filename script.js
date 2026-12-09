@@ -784,6 +784,60 @@ if (
 
 }
 
+// Product Quantity Selector
+
+const quantitySelector = document.createElement("div");
+quantitySelector.className = "menu-quantity-selector";
+
+const decreaseButton = document.createElement("button");
+decreaseButton.className = "quantity-decrease";
+decreaseButton.type = "button";
+decreaseButton.textContent = "-";
+
+const quantityDisplay = document.createElement("span");
+quantityDisplay.className = "menu-quantity-value";
+quantityDisplay.textContent = "1";
+
+const increaseButton = document.createElement("button");
+increaseButton.className = "quantity-increase";
+increaseButton.type = "button";
+increaseButton.textContent = "+";
+
+quantitySelector.appendChild(decreaseButton);
+quantitySelector.appendChild(quantityDisplay);
+quantitySelector.appendChild(increaseButton);
+
+// Quantity Selector Functionality
+
+decreaseButton.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    let quantity = Number(quantityDisplay.textContent);
+
+    if (quantity > 1) {
+
+        quantity--;
+
+        quantityDisplay.textContent = quantity;
+
+    }
+
+});
+
+
+increaseButton.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    let quantity = Number(quantityDisplay.textContent);
+
+    quantity++;
+
+    quantityDisplay.textContent = quantity;
+
+});
+
             const button = document.createElement("button");
             button.className = "add-to-cart";
             button.dataset.name = item.name;
@@ -800,6 +854,7 @@ if (
             menuCard.appendChild(heading);
             menuCard.appendChild(description);
             menuCard.appendChild(price);
+            menuCard.appendChild(quantitySelector);
             menuCard.appendChild(button);
 
             menuContainer.appendChild(menuCard);
@@ -932,7 +987,7 @@ const cartCount = document.querySelector("#cart-count");
 
 // Reusable Add to Cart Function
 
-function addProductToCart(name, price) {
+function addProductToCart(name, price, quantity = 1) {
 
     const existingProduct = cart.find(function(item) {
         return item.name === name;
@@ -940,14 +995,14 @@ function addProductToCart(name, price) {
 
     if (existingProduct) {
 
-        existingProduct.quantity++;
+        existingProduct.quantity += quantity;
 
     } else {
 
         cart.push({
             name: name,
             price: price,
-            quantity: 1
+            quantity: quantity
         });
 
     }
@@ -969,7 +1024,15 @@ menuContainer.addEventListener("click", function(event) {
 
         const price = Number(button.dataset.price);
 
-        addProductToCart(name, price);
+        const menuCard = button.closest(".menu-card");
+
+        const quantityDisplay = menuCard.querySelector(".menu-quantity-value");
+
+        const quantity = Number(quantityDisplay.textContent) || 1;
+
+        addProductToCart(name, price, quantity);
+
+        quantityDisplay.textContent = "1";
 
     }
 
