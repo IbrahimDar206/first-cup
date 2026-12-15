@@ -618,8 +618,6 @@ if (menuContainer && menuCategories && window.SITE_CONFIG.menuItems) {
 
 const filteredItems = window.SITE_CONFIG.menuItems.filter(function(item) {
 
-    const isAvailable = item.available !== false;
-
     const matchesCategory =
         selectedCategory === "All" ||
         item.category === selectedCategory;
@@ -627,7 +625,7 @@ const filteredItems = window.SITE_CONFIG.menuItems.filter(function(item) {
     const matchesSearch =
         item.name.toLowerCase().includes(searchText);
 
-    return isAvailable && matchesCategory && matchesSearch;
+    return matchesCategory && matchesSearch;
 
 });
 
@@ -683,6 +681,20 @@ if (filteredItems.length === 0) {
 
             const menuCard = document.createElement("div");
             menuCard.className = "menu-card";
+
+            // Out of Stock Badge
+
+if (item.available === false) {
+
+    const stockBadge = document.createElement("span");
+
+    stockBadge.className = "stock-badge";
+
+    stockBadge.textContent = "Out of Stock";
+
+    menuCard.appendChild(stockBadge);
+
+}
 
             // Featured Product Badge
 
@@ -848,6 +860,15 @@ increaseButton.addEventListener("click", function(event) {
                 ? item.discountPrice
             : item.price;
             button.textContent = "Add to Cart";
+            // Disable Add to Cart if Product is Unavailable
+
+if (item.available === false) {
+
+    button.disabled = true;
+
+    button.textContent = "Out of Stock";
+
+}
 
             menuCard.appendChild(image);
             menuCard.appendChild(wishlistButton);
