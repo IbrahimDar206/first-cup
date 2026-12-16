@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>First Cup | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5eee6;
+            color: #3e2723;
+        }
+
+        header {
+            background: #3e2723;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 23px;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 8px;
+        }
+
+        .dashboard-card {
+            background: #fffaf3;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(62, 39, 35, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 12px;
+        }
+
+        button {
+            background: #3e2723;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #795548;
+        }
+
+        #logout-btn {
+            background: #795548;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            .dashboard {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>First Cup ☕ Admin</h1>
+        <button id="logout-btn">Logout</button>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="welcome">
+            <h2>Welcome to Admin Dashboard</h2>
+            <p>Manage your coffee shop products and menu.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Product Management</h3>
+            <p>Add, edit, delete and manage product availability.</p>
+            <br>
+            <button id="add-product-btn">+ Add New Product</button>
+        </div>
+        <div class="dashboard-card" id="add-product-form" style="display: none;">
+
+    <h3>Add New Product</h3>
+
+    <form id="product-form">
+
+        <label>Product Name</label>
+        <input type="text" id="product-name" required>
+
+        <br><br>
+
+        <label>Category</label>
+        <input type="text" id="product-category" required>
+
+        <br><br>
+
+        <label>Description</label>
+        <textarea id="product-description" required></textarea>
+
+        <br><br>
+
+        <label>Price (Rs.)</label>
+        <input type="number" id="product-price" min="1" required>
+
+        <br><br>
+
+        <label>Image URL</label>
+        <input type="url" id="product-image">
+
+        <br><br>
+
+        <button type="submit">Save Product</button>
+
+        <button type="button" id="cancel-product-btn">
+            Cancel
+        </button>
+
+        <p id="form-message"></p>
+
+    </form>
+
+</div>
+
+        <div class="dashboard-card">
+    <h3>Products</h3>
+
+    <p id="product-message">Loading products...</p>
+
+    <div id="product-list"></div>
+    </div>
+
+    </main>
+
+
+<script type="module">
+
+    import { auth, db } from "./firebase.js";
+
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    import {
+    collection,
+    getDocs,
+    addDoc,
+    doc,
+    updateDoc,
+    deleteDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const productList = document.querySelector("#product-list");
+const productMessage = document.querySelector("#product-message");
+
+// Load Products from Firebase
+async function loadProducts() {
+
+    productMessage.textContent = "Loading products...";
+
+    try {
+
+        const productsSnapshot = await getDocs(
+            collection(db, "products")
+        );
+
+        productList.innerHTML = "";
+
+        if (productsSnapshot.empty) {
+
+            productMessage.textContent = "No products found.";
+            return;
+
+        }
+
+        productsSnapshot.forEach(function(documentSnapshot) {
+
+            const product = documentSnapshot.data();
+
+            const productCard = document.createElement("div");
+            productCard.className = "product-card";
+            productCard.style.padding = "15px";
+            productCard.style.marginTop = "12px";
+            productCard.style.border = "1px solid #d7ccc8";
+            productCard.style.borderRadius = "8px";
+            
+            productCard.dataset.id = documentSnapshot.id;
+            productCard.dataset.description = product.description || "";
+
+            productCard.dataset.image = product.image || "";
+
+            productCard.innerHTML = `
+            <h3>${product.name}</h3>
+            <p>Category: ${product.category}</p>
+            <p>Price: Rs. ${product.price}</p>
+            <p>Status: ${product.available ? "Available" : "Out of Stock"}</p>
+
+            <button class="availability-btn">
+            ${product.available ? "Mark Out of Stock" : "Mark Available"}
+            </button>
+
+            <button class="edit-product-btn">
+                Edit Product
+            </button>
+            <button class="delete-product-btn">
+            Delete Product
+            </button>
+        `;
+
+            productList.appendChild(productCard);
+
+        });
+
+        productMessage.textContent =
+            productsSnapshot.size + " products loaded successfully.";
+
+    } catch (error) {
+
+        productMessage.textContent =
+            "Error loading products: " + error.message;
+
+    }
+
+}
+let editingProductId = null;
+
+// Toggle Product Availability
+
+productList.addEventListener("click", async function(event) {
+
+    if (event.target.classList.contains("availability-btn")) {
+
+        const productCard = event.target.closest(".product-card");
+
+        const productId = productCard.dataset.id;
+
+        const currentStatus =
+            productCard.querySelector("p:nth-of-type(3)").textContent;
+
+        const isCurrentlyAvailable =
+            currentStatus.includes("Available");
+
+        try {
+
+            await updateDoc(
+                doc(db, "products", productId),
+                {
+                    available: !isCurrentlyAvailable
+                }
+            );
+
+            await loadProducts();
+
+            productMessage.textContent =
+                "Product availability updated successfully!";
+
+        } catch (error) {
+
+            productMessage.textContent =
+                "Update failed: " + error.message;
+
+        }
+
+    }
+
+});
+
+// Delete Product from Firebase
+
+productList.addEventListener("click", async function(event) {
+
+    if (event.target.classList.contains("delete-product-btn")) {
+
+        const productCard = event.target.closest(".product-card");
+
+        const productId = productCard.dataset.id;
+
+        const confirmDelete = confirm(
+            "Are you sure you want to delete this product?"
+        );
+
+        if (!confirmDelete) return;
+
+        try {
+
+            await deleteDoc(doc(db, "products", productId));
+
+            productMessage.textContent =
+                "Product deleted successfully!";
+
+            await loadProducts();
+
+        } catch (error) {
+
+            productMessage.textContent =
+                "Delete failed: " + error.message;
+
+        }
+
+    }
+
+});
+
+// Edit Product Button
+
+productList.addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("edit-product-btn")) {
+
+        const productCard = event.target.closest(".product-card");
+
+        editingProductId = productCard.dataset.id;
+
+        const productName = productCard.querySelector("h3").textContent;
+
+        const productDetails = productCard.querySelectorAll("p");
+        document.querySelector("#product-description").value =
+        productCard.dataset.description || "";
+
+        document.querySelector("#product-image").value =
+            productCard.dataset.image || "";
+        document.querySelector("#product-description").value =
+    productCard.dataset.description || "";
+
+document.querySelector("#product-image").value =
+    productCard.dataset.image || "";
+
+        document.querySelector("#product-name").value = productName;
+
+        document.querySelector("#product-category").value =
+            productDetails[0].textContent.replace("Category: ", "");
+
+        document.querySelector("#product-price").value =
+            productDetails[1].textContent.replace("Price: Rs. ", "");
+
+        addProductForm.style.display = "block";
+
+        formMessage.textContent = "Editing product: " + productName;
+
+    }
+
+});
+
+// Save New Product to Firebase
+
+const productForm = document.querySelector("#product-form");
+
+const formMessage = document.querySelector("#form-message");
+
+productForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    formMessage.textContent = "Saving product...";
+
+    try {
+
+        const newProduct = {
+    name: document.querySelector("#product-name").value.trim(),
+    category: document.querySelector("#product-category").value.trim(),
+    description: document.querySelector("#product-description").value.trim(),
+    price: Number(document.querySelector("#product-price").value),
+    image: document.querySelector("#product-image").value.trim()
+};
+
+if (editingProductId) {
+
+    await updateDoc(
+        doc(db, "products", editingProductId),
+        newProduct
+    );
+
+    formMessage.style.color = "green";
+    formMessage.textContent = "Product updated successfully!";
+
+} else {
+
+   await addDoc(collection(db, "products"), {
+    ...newProduct,
+    available: true,
+    featured: false,
+    sortOrder: Date.now()
+});
+
+    formMessage.style.color = "green";
+    formMessage.textContent = "Product added successfully!";
+
+}
+
+editingProductId = null;
+
+productForm.reset();
+
+addProductForm.style.display = "none";
+
+await loadProducts();
+
+    } catch (error) {
+
+        formMessage.style.color = "red";
+        formMessage.textContent = "Error: " + error.message;
+
+    }
+
+});
+
+// Add Product Form Controls
+
+const addProductButton = document.querySelector("#add-product-btn");
+
+const addProductForm = document.querySelector("#add-product-form");
+
+const cancelProductButton = document.querySelector("#cancel-product-btn");
+
+addProductButton.addEventListener("click", function() {
+
+    addProductForm.style.display = "block";
+
+});
+
+cancelProductButton.addEventListener("click", function() {
+
+    addProductForm.style.display = "none";
+
+});
+
+    // Enter the same admin email used in Firebase
+    const ADMIN_EMAIL = "ibrahimdar59@gmail.com";
+
+    // Hide dashboard until authentication is checked
+    document.body.style.display = "none";
+
+    onAuthStateChanged(auth, async function(user) {
+
+        if (user && user.email === ADMIN_EMAIL) {
+
+    document.body.style.display = "block";
+
+    // Load products after admin verification
+    loadProducts();
+
+    } else {
+
+            if (user) {
+                await signOut(auth);
+            }
+
+            window.location.href = "admin.html";
+
+        }
+
+    });
+
+    // Logout functionality
+    const logoutButton = document.querySelector("#logout-btn");
+
+    logoutButton.addEventListener("click", async function() {
+
+        await signOut(auth);
+
+        window.location.href = "admin.html";
+
+    });
+
+</script>
+</body>
+</html>

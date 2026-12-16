@@ -1,4 +1,4 @@
-const CACHE_NAME = "first-cup-v6";
+const CACHE_NAME = "first-cup-v7";
 
 const FILES_TO_CACHE = [
     "./",
@@ -6,6 +6,8 @@ const FILES_TO_CACHE = [
     "./style.css",
     "./script.js",
     "./config.js",
+    "./public-menu.js",
+    "./firebase.js",
     "./manifest.json",
     "./icon-192.png",
     "./icon-512.png"
