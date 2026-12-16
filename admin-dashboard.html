@@ -229,17 +229,18 @@ async function loadProducts() {
             <p>Price: Rs. ${product.price}</p>
             <p>Status: ${product.available ? "Available" : "Out of Stock"}</p>
 
-            <button class="availability-btn">
-            ${product.available ? "Mark Out of Stock" : "Mark Available"}
+            <button class="availability-btn" style="margin: 5px 5px 5px 0;">
+                ${product.available ? "Mark Out of Stock" : "Mark Available"}
             </button>
 
-            <button class="edit-product-btn">
+            <button class="edit-product-btn" style="margin: 5px;">
                 Edit Product
             </button>
-            <button class="delete-product-btn">
-            Delete Product
+
+            <button class="delete-product-btn" style="margin: 5px;">
+                Delete Product
             </button>
-        `;
+            `;
 
             productList.appendChild(productCard);
 
@@ -409,7 +410,7 @@ if (editingProductId) {
 
 } else {
 
-   await addDoc(collection(db, "products"), {
+    await addDoc(collection(db, "products"), {
     ...newProduct,
     available: true,
     featured: false,
