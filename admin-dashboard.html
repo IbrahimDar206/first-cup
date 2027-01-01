@@ -278,6 +278,13 @@
     style="width: 100%; padding: 12px; margin: 12px 0; border: 1px solid #d7ccc8; border-radius: 7px; font-size: 15px;"
 >
 
+<select
+    id="category-filter"
+    style="width: 100%; padding: 12px; margin: 5px 0 12px; border: 1px solid #d7ccc8; border-radius: 7px; font-size: 15px;"
+>
+    <option value="">All Categories</option>
+</select>
+
     <p id="product-message">Loading products...</p>
 
     <div id="product-list"></div>
@@ -325,6 +332,34 @@ async function loadProducts() {
             return;
 
         }
+// Load Product Categories
+
+const categoryFilter = document.querySelector("#category-filter");
+
+const categories = new Set();
+
+productsSnapshot.forEach(function(documentSnapshot) {
+
+    const product = documentSnapshot.data();
+
+    if (product.category) {
+        categories.add(product.category.trim());
+    }
+
+});
+
+categoryFilter.innerHTML = '<option value="">All Categories</option>';
+
+categories.forEach(function(category) {
+
+    const option = document.createElement("option");
+
+    option.value = category.toLowerCase();
+    option.textContent = category;
+
+    categoryFilter.appendChild(option);
+
+});
 
         productsSnapshot.forEach(function(documentSnapshot) {
 
@@ -338,8 +373,8 @@ async function loadProducts() {
             productCard.style.borderRadius = "8px";
             
             productCard.dataset.id = documentSnapshot.id;
+            productCard.dataset.category = product.category || "";
             productCard.dataset.description = product.description || "";
-
             productCard.dataset.image = product.image || "";
 
             productCard.innerHTML = `
@@ -378,13 +413,15 @@ async function loadProducts() {
 }
 let editingProductId = null;
 
-// Product Search
+// Product Search and Category Filter
 
 const productSearch = document.querySelector("#product-search");
+const categoryFilter = document.querySelector("#category-filter");
 
-productSearch.addEventListener("input", function() {
+function applyProductFilters() {
 
     const searchText = productSearch.value.toLowerCase().trim();
+    const selectedCategory = categoryFilter.value.toLowerCase();
 
     const productCards = document.querySelectorAll(".product-card");
 
@@ -396,11 +433,17 @@ productSearch.addEventListener("input", function() {
             card.querySelector("h3").textContent.toLowerCase();
 
         const productCategory =
-            card.querySelector("p").textContent.toLowerCase();
+            card.dataset.category.toLowerCase();
 
-        const matches =
+        const matchesSearch =
             productName.includes(searchText) ||
             productCategory.includes(searchText);
+
+        const matchesCategory =
+            !selectedCategory ||
+            productCategory === selectedCategory;
+
+        const matches = matchesSearch && matchesCategory;
 
         card.style.display = matches ? "block" : "none";
 
@@ -412,8 +455,11 @@ productSearch.addEventListener("input", function() {
 
     productMessage.textContent =
         visibleProducts + " products found.";
+}
 
-});
+productSearch.addEventListener("input", applyProductFilters);
+
+categoryFilter.addEventListener("change", applyProductFilters);
 
 // Toggle Product Availability
 
