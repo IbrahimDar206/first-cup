@@ -285,6 +285,19 @@
     <option value="">All Categories</option>
 </select>
 
+<label for="product-sort">Sort Products</label>
+
+<select
+    id="product-sort"
+    style="width: 100%; padding: 12px; margin: 5px 0 12px; border: 1px solid #d7ccc8; border-radius: 7px; font-size: 15px;"
+>
+    <option value="">Default Order</option>
+    <option value="name-asc">Name A–Z</option>
+    <option value="name-desc">Name Z–A</option>
+    <option value="price-asc">Price: Low to High</option>
+    <option value="price-desc">Price: High to Low</option>
+</select>
+
     <p id="product-message">Loading products...</p>
 
     <div id="product-list"></div>
@@ -374,6 +387,8 @@ categories.forEach(function(category) {
             
             productCard.dataset.id = documentSnapshot.id;
             productCard.dataset.category = product.category || "";
+            productCard.dataset.price = Number(product.price) || 0;
+            productCard.dataset.name = (product.name || "").toLowerCase();
             productCard.dataset.description = product.description || "";
             productCard.dataset.image = product.image || "";
 
@@ -413,27 +428,28 @@ categories.forEach(function(category) {
 }
 let editingProductId = null;
 
-// Product Search and Category Filter
+// Product Search, Category Filter and Sorting
 
 const productSearch = document.querySelector("#product-search");
 const categoryFilter = document.querySelector("#category-filter");
+const productSort = document.querySelector("#product-sort");
 
 function applyProductFilters() {
 
     const searchText = productSearch.value.toLowerCase().trim();
     const selectedCategory = categoryFilter.value.toLowerCase();
+    const sortValue = productSort.value;
 
-    const productCards = document.querySelectorAll(".product-card");
+    const productCards = Array.from(
+        document.querySelectorAll(".product-card")
+    );
 
-    let visibleProducts = 0;
+    let visibleCards = [];
 
     productCards.forEach(function(card) {
 
-        const productName =
-            card.querySelector("h3").textContent.toLowerCase();
-
-        const productCategory =
-            card.dataset.category.toLowerCase();
+        const productName = card.dataset.name || "";
+        const productCategory = card.dataset.category.toLowerCase();
 
         const matchesSearch =
             productName.includes(searchText) ||
@@ -443,23 +459,51 @@ function applyProductFilters() {
             !selectedCategory ||
             productCategory === selectedCategory;
 
-        const matches = matchesSearch && matchesCategory;
-
-        card.style.display = matches ? "block" : "none";
-
-        if (matches) {
-            visibleProducts++;
+        if (matchesSearch && matchesCategory) {
+            visibleCards.push(card);
         }
 
     });
 
+    visibleCards.sort(function(a, b) {
+
+        if (sortValue === "name-asc") {
+            return a.dataset.name.localeCompare(b.dataset.name);
+        }
+
+        if (sortValue === "name-desc") {
+            return b.dataset.name.localeCompare(a.dataset.name);
+        }
+
+        if (sortValue === "price-asc") {
+            return Number(a.dataset.price) - Number(b.dataset.price);
+        }
+
+        if (sortValue === "price-desc") {
+            return Number(b.dataset.price) - Number(a.dataset.price);
+        }
+
+        return 0;
+    });
+
+    productCards.forEach(function(card) {
+        card.style.display = "none";
+    });
+
+    visibleCards.forEach(function(card) {
+        card.style.display = "block";
+        productList.appendChild(card);
+    });
+
     productMessage.textContent =
-        visibleProducts + " products found.";
+        visibleCards.length + " products found.";
 }
 
 productSearch.addEventListener("input", applyProductFilters);
 
 categoryFilter.addEventListener("change", applyProductFilters);
+
+productSort.addEventListener("change", applyProductFilters);
 
 // Toggle Product Availability
 
