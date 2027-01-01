@@ -271,6 +271,13 @@
         <div class="dashboard-card">
     <h3>Products</h3>
 
+    <input
+    type="text"
+    id="product-search"
+    placeholder="Search products by name..."
+    style="width: 100%; padding: 12px; margin: 12px 0; border: 1px solid #d7ccc8; border-radius: 7px; font-size: 15px;"
+>
+
     <p id="product-message">Loading products...</p>
 
     <div id="product-list"></div>
@@ -370,6 +377,43 @@ async function loadProducts() {
 
 }
 let editingProductId = null;
+
+// Product Search
+
+const productSearch = document.querySelector("#product-search");
+
+productSearch.addEventListener("input", function() {
+
+    const searchText = productSearch.value.toLowerCase().trim();
+
+    const productCards = document.querySelectorAll(".product-card");
+
+    let visibleProducts = 0;
+
+    productCards.forEach(function(card) {
+
+        const productName =
+            card.querySelector("h3").textContent.toLowerCase();
+
+        const productCategory =
+            card.querySelector("p").textContent.toLowerCase();
+
+        const matches =
+            productName.includes(searchText) ||
+            productCategory.includes(searchText);
+
+        card.style.display = matches ? "block" : "none";
+
+        if (matches) {
+            visibleProducts++;
+        }
+
+    });
+
+    productMessage.textContent =
+        visibleProducts + " products found.";
+
+});
 
 // Toggle Product Availability
 
